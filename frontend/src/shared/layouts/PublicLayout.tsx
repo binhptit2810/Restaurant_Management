@@ -1,24 +1,15 @@
 import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom';
-import type { RoleCode } from '../../auth/types';
+import { getPrimaryPortalForRoles, ROLE_PORTALS, STAFF_ROLES } from '../../auth/rolePortals';
 import { useAuth } from '../../auth/useAuth';
-
-function getPrimaryDashboardPath(roles: RoleCode[]): string {
-  if (roles.includes('ADMIN')) return '/admin';
-  if (roles.includes('RECEPTIONIST')) return '/reception/tables';
-  if (roles.includes('CHEF')) return '/kitchen';
-  if (roles.includes('WAITER')) return '/waiter';
-  if (roles.includes('CASHIER')) return '/cashier';
-  if (roles.includes('DELIVERY_DRIVER')) return '/driver';
-  return '/account/orders';
-}
 
 export function PublicLayout() {
   const { user, isAuthenticated, logout } = useAuth();
   const navigate = useNavigate();
 
   const handleLogout = async () => {
+    const targetLogin = user ? getPrimaryPortalForRoles(user.roles).loginPath : '/login';
     await logout();
-    navigate('/login');
+    navigate(targetLogin);
   };
 
   return (
@@ -52,7 +43,7 @@ export function PublicLayout() {
             </NavLink>
             {isAuthenticated && user && (
               <NavLink
-                to={getPrimaryDashboardPath(user.roles)}
+                to={getPrimaryPortalForRoles(user.roles).homePath}
                 className={({ isActive }) =>
                   isActive ? 'text-orange-600' : 'transition hover:text-slate-900'
                 }
@@ -89,7 +80,7 @@ export function PublicLayout() {
                   to="/register"
                   className="rounded-lg bg-orange-600 px-3.5 py-1.5 font-medium text-white transition hover:bg-orange-700"
                 >
-                  Đăng ký
+                  Đăng ký khách hàng
                 </Link>
               </>
             )}
@@ -101,8 +92,27 @@ export function PublicLayout() {
         <Outlet />
       </main>
 
-      <footer className="border-t border-slate-200 bg-white py-5 text-center text-xs text-slate-500">
-        RestaurantHub — Nền tảng quản lý nhà hàng (Ăn tại bàn · Đến lấy · Giao tận nơi)
+      <footer className="border-t border-slate-200 bg-white py-5 text-xs text-slate-500">
+        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 px-4 sm:flex-row">
+          <span>
+            RestaurantHub — Nền tảng quản lý nhà hàng (Ăn tại bàn · Đến lấy · Giao tận nơi)
+          </span>
+          <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
+            <span className="font-medium text-slate-400">Cổng nhân viên:</span>
+            {STAFF_ROLES.map((staffRole) => {
+              const portal = ROLE_PORTALS[staffRole];
+              return (
+                <Link
+                  key={staffRole}
+                  to={portal.loginPath}
+                  className="font-medium text-slate-600 transition hover:text-orange-600 hover:underline"
+                >
+                  {portal.label}
+                </Link>
+              );
+            })}
+          </div>
+        </div>
       </footer>
     </div>
   );

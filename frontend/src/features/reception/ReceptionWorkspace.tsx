@@ -6,6 +6,7 @@ export function ReceptionLayout() {
     <RoleWorkspaceLayout
       title="Lễ tân (RECEPTIONIST)"
       accentClass="bg-emerald-100 text-emerald-800"
+      logoutRedirectPath="/reception/login"
       navItems={[
         { to: '/reception/tables', label: 'Sơ đồ bàn' },
         { to: '/reception/reservations', label: 'Đặt bàn trước' },

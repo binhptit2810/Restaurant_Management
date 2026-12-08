@@ -6,6 +6,7 @@ export function WaiterLayout() {
     <RoleWorkspaceLayout
       title="Phục vụ (WAITER)"
       accentClass="bg-sky-100 text-sky-800"
+      logoutRedirectPath="/waiter/login"
       navItems={[
         { to: '/waiter', label: 'Gọi món & Ra món', end: true },
         { to: '/waiter/packaging', label: 'Đóng gói & Bàn giao' },

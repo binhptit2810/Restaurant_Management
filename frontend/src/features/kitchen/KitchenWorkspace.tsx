@@ -6,6 +6,7 @@ export function KitchenLayout() {
     <RoleWorkspaceLayout
       title="Bếp (CHEF)"
       accentClass="bg-orange-100 text-orange-800"
+      logoutRedirectPath="/kitchen/login"
       navItems={[
         { to: '/kitchen', label: 'Hàng đợi phiếu món', end: true },
         { to: '/kitchen/out-of-stock', label: 'Báo món hết' },

@@ -10,9 +10,8 @@ import org.springframework.validation.annotation.Validated;
 @Validated
 @ConfigurationProperties(prefix = "app.jwt")
 public record JwtProperties(
-        @NotBlank @Size(min = 32, message = "JWT_SECRET must be at least 32 characters") String secret,
-        @NotNull Duration accessTtl,
-        @NotNull Duration refreshTtl,
-        boolean cookieSecure
-) {
+                @NotBlank @Size(min = 32, message = "JWT_SECRET must be at least 32 characters") String secret,
+                @NotNull Duration accessTtl,
+                @NotNull Duration refreshTtl,
+                boolean cookieSecure) {
 }

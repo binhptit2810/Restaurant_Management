@@ -1,12 +1,13 @@
-import { Navigate, Outlet, useLocation } from 'react-router-dom';
+import { Link, Navigate, Outlet, useLocation } from 'react-router-dom';
 import type { RoleCode } from './types';
 import { useAuth } from './useAuth';
 
 interface RequireRoleProps {
   allowedRoles?: RoleCode[];
+  loginPath?: string;
 }
 
-export function RequireRole({ allowedRoles }: RequireRoleProps) {
+export function RequireRole({ allowedRoles, loginPath = '/login' }: RequireRoleProps) {
   const { isAuthenticated, isBootstrapping, hasAnyRole } = useAuth();
   const location = useLocation();
 
@@ -19,7 +20,7 @@ export function RequireRole({ allowedRoles }: RequireRoleProps) {
   }
 
   if (!isAuthenticated) {
-    return <Navigate to="/login" state={{ from: location.pathname }} replace />;
+    return <Navigate to={loginPath} state={{ from: location.pathname }} replace />;
   }
 
   if (allowedRoles && allowedRoles.length > 0 && !hasAnyRole(allowedRoles)) {
@@ -31,6 +32,20 @@ export function RequireRole({ allowedRoles }: RequireRoleProps) {
           <p className="mt-2 text-sm text-slate-600">
             Tài khoản hiện tại không có vai trò phù hợp để mở khu vực này.
           </p>
+          <div className="mt-5 flex justify-center gap-3 text-sm">
+            <Link
+              to="/"
+              className="rounded-lg border border-slate-300 bg-white px-4 py-2 font-medium text-slate-700 hover:bg-slate-100"
+            >
+              Về trang chủ
+            </Link>
+            <Link
+              to={loginPath}
+              className="rounded-lg bg-slate-900 px-4 py-2 font-medium text-white hover:bg-slate-800"
+            >
+              Đăng nhập cổng này
+            </Link>
+          </div>
         </div>
       </div>
     );

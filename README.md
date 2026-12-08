@@ -116,19 +116,23 @@ Sau khi khởi động thành công:
 
 ---
 
-## 4. Tài khoản mẫu (profile `dev`)
+## 4. Tài khoản mẫu (profile `dev`) & Cổng đăng nhập theo từng vai trò
 
-`DevDataSeeder` tự động tạo 7 tài khoản (kiểm tra tồn tại trước khi tạo để khởi động lại không trùng). Mật khẩu chung lấy từ biến `DEV_SEED_PASSWORD` trong file `.env`:
+`DevDataSeeder` tự động tạo 7 tài khoản (kiểm tra tồn tại trước khi tạo để khởi động lại không trùng). Mật khẩu chung lấy từ biến `DEV_SEED_PASSWORD` trong file `.env`.
 
-| Username | Vai trò (`ROLE_*`) | Trang làm việc mặc định |
-| --- | --- | --- |
-| `admin` | `ADMIN` | `/admin` |
-| `reception` | `RECEPTIONIST` | `/reception/tables` |
-| `chef` | `CHEF` | `/kitchen` |
-| `waiter` | `WAITER` | `/waiter` |
-| `cashier` | `CASHIER` | `/cashier` |
-| `driver` | `DELIVERY_DRIVER` | `/driver` |
-| `customer` | `CUSTOMER` | `/menu` và `/account/orders` |
+- **Mỗi vai trò có trang đăng nhập riêng** (backend xác thực `expectedRole` ở `POST /api/auth/login`, sai cổng vai trò trả `403 ACCESS_DENIED`).
+- **Chỉ khách hàng (`CUSTOMER`) mới có đăng ký tài khoản** tại `/register` (`POST /api/auth/register`).
+- **Quản trị viên (`ADMIN`)** tạo tài khoản cho 6 vai trò nhân viên tại `/admin/users` (`POST /api/admin/users`, `GET /api/admin/users`).
+
+| Username | Vai trò (`ROLE_*`) | Cổng đăng nhập riêng | Trang làm việc mặc định | Tự đăng ký |
+| --- | --- | --- | --- | --- |
+| `customer` | `CUSTOMER` | `/login` | `/menu` và `/account/orders` | Có (`/register`) |
+| `admin` | `ADMIN` | `/admin/login` | `/admin/users` | Không (ADMIN cấp) |
+| `reception` | `RECEPTIONIST` | `/reception/login` | `/reception/tables` | Không (ADMIN cấp) |
+| `chef` | `CHEF` | `/kitchen/login` | `/kitchen` | Không (ADMIN cấp) |
+| `waiter` | `WAITER` | `/waiter/login` | `/waiter` | Không (ADMIN cấp) |
+| `cashier` | `CASHIER` | `/cashier/login` | `/cashier` | Không (ADMIN cấp) |
+| `driver` | `DELIVERY_DRIVER` | `/driver/login` | `/driver` | Không (ADMIN cấp) |
 
 ---
 

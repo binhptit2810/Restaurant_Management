@@ -30,3 +30,7 @@ Tài liệu nghiệp vụ v2 liệt kê **31 bảng** (27 bảng cốt lõi + 4 
    - Theo hướng dẫn cài đặt chính thức hiện hành cho Vite + Tailwind CSS v4 (không cần `tailwind.config.js`/PostCSS cũ) và dùng `react-leaflet` `5.0.0` tương thích peer dependency chính thức với React `19.1`.
 8. **Không thay đổi stack đã quy định**:
    - Giữ nguyên 100% công nghệ, cổng (`3307`, `8080`, `5173`), tên 17 module và cấu trúc thư mục theo yêu cầu đề bài.
+9. **Cổng đăng nhập tách riêng cho từng trong 7 vai trò & phân quyền tạo tài khoản**:
+   - Chỉ `CUSTOMER` được tự đăng ký tại `/register` (`POST /api/auth/register`).
+   - Mỗi vai trò có trang đăng nhập riêng (`/login`, `/admin/login`, `/reception/login`, `/kitchen/login`, `/waiter/login`, `/cashier/login`, `/driver/login`). `POST /api/auth/login` hỗ trợ trường `expectedRole` (tùy chọn để giữ tương thích ngược với curl/Swagger): khi có `expectedRole`, backend bắt buộc tài khoản phải sở hữu vai trò tương ứng, nếu sai trả `403 ACCESS_DENIED` và không cấp token/cookie.
+   - `ADMIN` quản lý danh sách và tạo tài khoản cho 6 vai trò nhân viên qua `GET/POST /api/admin/users` (`@PreAuthorize("hasRole('ADMIN')")`) và giao diện `/admin/users`; API từ chối tạo vai trò `CUSTOMER` (`422 BUSINESS_RULE_VIOLATED`).

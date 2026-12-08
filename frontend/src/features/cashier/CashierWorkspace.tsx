@@ -6,6 +6,7 @@ export function CashierLayout() {
     <RoleWorkspaceLayout
       title="Thu ngân (CASHIER)"
       accentClass="bg-violet-100 text-violet-800"
+      logoutRedirectPath="/cashier/login"
       navItems={[
         { to: '/cashier', label: 'Hóa đơn & VietQR', end: true },
         { to: '/cashier/shifts', label: 'Mở ca & Chốt ca' },

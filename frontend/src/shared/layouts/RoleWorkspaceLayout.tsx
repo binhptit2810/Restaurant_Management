@@ -11,15 +11,21 @@ interface RoleWorkspaceLayoutProps {
   title: string;
   accentClass: string;
   navItems: WorkspaceNavItem[];
+  logoutRedirectPath: string;
 }
 
-export function RoleWorkspaceLayout({ title, accentClass, navItems }: RoleWorkspaceLayoutProps) {
+export function RoleWorkspaceLayout({
+  title,
+  accentClass,
+  navItems,
+  logoutRedirectPath,
+}: RoleWorkspaceLayoutProps) {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
 
   const handleLogout = async () => {
     await logout();
-    navigate('/login');
+    navigate(logoutRedirectPath);
   };
 
   return (

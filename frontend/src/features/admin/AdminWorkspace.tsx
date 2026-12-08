@@ -6,6 +6,7 @@ export function AdminLayout() {
     <RoleWorkspaceLayout
       title="Quản trị (ADMIN)"
       accentClass="bg-indigo-100 text-indigo-800"
+      logoutRedirectPath="/admin/login"
       navItems={[
         { to: '/admin', label: 'Tổng quan & Báo cáo', end: true },
         { to: '/admin/users', label: 'Tài khoản & Vai trò' },

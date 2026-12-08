@@ -163,3 +163,22 @@ Thời điểm kiểm tra: 2026-12-08 (Windows, PowerShell 5.1)
   - **Bộ test tự động cuối cùng**:
     - Backend `mvnw.cmd verify`: **27/27 tests passed** (0 failures, 0 errors, 0 skipped).
     - Frontend `npm run lint`: **PASS** (0 errors, 0 warnings); `npm run test`: **5/5 tests passed**; `npm run build`: **PASS**.
+
+---
+
+## Cập nhật sau Phase 9: Tách cổng đăng nhập cho 7 vai trò & ADMIN tạo tài khoản nhân viên
+
+- **Trạng thái**: Hoàn thành
+- **Công việc đã làm**:
+  - **Backend**:
+    - Bổ sung trường tùy chọn `expectedRole` vào `LoginRequest` và kiểm tra trong `AuthService`: sai vai trò cổng đăng nhập trả `403 ACCESS_DENIED` (không cấp access token hay refresh cookie).
+    - Giữ `POST /api/auth/register` chỉ cấp vai trò `CUSTOMER`.
+    - Thêm `AdminUserController` (`GET /api/admin/users`, `POST /api/admin/users`, `@PreAuthorize("hasRole('ADMIN')")`) và `UserAdminService` cho phép `ADMIN` xem danh sách tài khoản và tạo tài khoản cho 6 vai trò nhân viên (`RECEPTIONIST`, `CHEF`, `WAITER`, `CASHIER`, `DELIVERY_DRIVER`, `ADMIN`; từ chối `CUSTOMER` với `422 BUSINESS_RULE_VIOLATED`).
+  - **Frontend**:
+    - Tách 7 trang đăng nhập riêng: `/login` (`CUSTOMER` — duy nhất có liên kết `/register`), `/admin/login`, `/reception/login`, `/kitchen/login`, `/waiter/login`, `/cashier/login`, `/driver/login` (không có đăng ký, hiển thị thông báo tài khoản do ADMIN cấp).
+    - Cập nhật `RequireRole` điều hướng người chưa đăng nhập về đúng trang login của từng vai trò, và `RoleWorkspaceLayout` đăng xuất về đúng cổng vai trò tương ứng.
+    - Triển khai trang quản trị thực tế `/admin/users` (`AdminUsersPage`) để `ADMIN` tạo tài khoản 6 vai trò nhân viên và xem danh sách tài khoản hệ thống.
+  - Cập nhật `docs/api/openapi.json`, `README.md`, `docs/decisions.md`.
+- **Kiểm tra**:
+  - Backend `mvnw.cmd verify`: **29/29 tests passed** (bổ sung kiểm thử `expectedRole` trong `AuthSliceIntegrationTest` và `AdminUserManagementIntegrationTest`, ArchUnit 6/6 pass).
+  - Frontend: `npm run lint` PASS (0 errors/warnings), `npm run test` **7/7 tests passed** (4 suites), `npm run build` PASS.

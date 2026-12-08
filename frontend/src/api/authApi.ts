@@ -1,9 +1,10 @@
-import type { AuthTokenResponse, UserProfile } from '../auth/types';
+import type { AuthTokenResponse, RoleCode, UserProfile } from '../auth/types';
 import { httpClient } from './httpClient';
 
 export interface LoginPayload {
   username: string;
   password: string;
+  expectedRole?: RoleCode;
 }
 
 export interface RegisterPayload {

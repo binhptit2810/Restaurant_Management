@@ -110,6 +110,13 @@ public class AuthService {
             rateLimiter.reset(rateLimitKey);
         }
 
+        if (request.expectedRole() != null && !user.roles().contains(request.expectedRole())) {
+            throw new BusinessException(
+                    ErrorCode.ACCESS_DENIED,
+                    "This account does not have the " + request.expectedRole().name()
+                            + " role required for this login portal");
+        }
+
         return issueTokens(user);
     }
 

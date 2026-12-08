@@ -37,7 +37,7 @@ export function HomePage() {
             to="/login"
             className="rounded-xl border border-white/40 bg-white/10 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-white/20"
           >
-            Đăng nhập hệ thống
+            Đăng nhập khách hàng
           </Link>
         </div>
       </section>

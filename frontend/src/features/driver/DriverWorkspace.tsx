@@ -6,6 +6,7 @@ export function DriverLayout() {
     <RoleWorkspaceLayout
       title="Giao hàng (DRIVER)"
       accentClass="bg-teal-100 text-teal-800"
+      logoutRedirectPath="/driver/login"
       navItems={[
         { to: '/driver', label: 'Đơn được phân công', end: true },
         { to: '/driver/cod', label: 'Tiền thu hộ (COD)' },

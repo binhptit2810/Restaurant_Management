@@ -18,6 +18,7 @@ import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.MvcResult;
+import vn.restauranthub.common.security.Role;
 import vn.restauranthub.modules.auth.api.AuthController;
 import vn.restauranthub.modules.auth.api.LoginRequest;
 import vn.restauranthub.modules.auth.api.RegisterRequest;
@@ -142,6 +143,35 @@ class AuthSliceIntegrationTest extends AbstractIntegrationTest {
                         .content(objectMapper.writeValueAsString(wrongLogin)))
                 .andExpect(status().isTooManyRequests())
                 .andExpect(jsonPath("$.errorCode").value("RATE_LIMITED"));
+    }
+
+    @Test
+    void roleScopedLoginRejectsMismatchedRoleWith403AndNoCookie() throws Exception {
+        String username = "cust_portal_check";
+        mockMvc.perform(post("/api/auth/register")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(new RegisterRequest(
+                                username, "SecretPass123", "Khach Hang Portal", null, null))))
+                .andExpect(status().isCreated());
+
+        // Customer trying to sign into ADMIN login portal -> 403 ACCESS_DENIED, no refresh cookie
+        MvcResult rejected = mockMvc.perform(post("/api/auth/login")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(
+                                new LoginRequest(username, "SecretPass123", Role.ADMIN))))
+                .andExpect(status().isForbidden())
+                .andExpect(jsonPath("$.errorCode").value("ACCESS_DENIED"))
+                .andReturn();
+        assertThat(rejected.getResponse().getCookie(AuthController.REFRESH_COOKIE_NAME)).isNull();
+
+        // Customer signing into CUSTOMER login portal -> 200 OK
+        mockMvc.perform(post("/api/auth/login")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(
+                                new LoginRequest(username, "SecretPass123", Role.CUSTOMER))))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.accessToken").isNotEmpty())
+                .andExpect(jsonPath("$.user.roles", hasItem("CUSTOMER")));
     }
 
     @Test
