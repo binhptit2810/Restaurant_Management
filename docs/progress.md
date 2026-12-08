@@ -143,3 +143,23 @@ Thời điểm kiểm tra: 2026-12-08 (Windows, PowerShell 5.1)
   - `npm run lint`: PASS (0 errors, 0 warnings).
   - `npm run test`: PASS (**5/5 tests**, 3 suites: `App.test.tsx`, `AuthProvider.test.tsx`, `format.test.ts`).
   - `npm run build` (`tsc -b && vite build`): PASS (built in 5.00s).
+
+---
+
+## Phase 9: Hoàn thiện Tài liệu & Kiểm thử Nghiệm thu Toàn diện
+
+- **Trạng thái**: Hoàn thành
+- **Công việc đã làm**:
+  - Viết hoàn chỉnh `README.md` tiếng Việt (yêu cầu môi trường, phiên bản stack, hướng dẫn 3 bước cho PowerShell và bash, tài khoản dev, reset DB, làm mới OpenAPI, xử lý lỗi thường gặp, liên kết checklist).
+  - Viết toàn bộ tài liệu trong `docs/`: `architecture.md` (kèm sơ đồ Mermaid kiến trúc, luồng request & WebSocket), `database.md` (33 bảng), `ownership.md` (17 module × 7 thành viên), `module-checklist.md` (9 bước), `decisions.md`, và 5 file ADR (`0001`–`0005`).
+  - Làm mới `docs/api/openapi.json` (6848 bytes) từ `/v3/api-docs`.
+- **Kiểm tra nghiệm thu Phase 9**:
+  - **Bền vững dữ liệu (`docker compose down` → `up -d`)**: container `restauranthub-mysql` healthy; dữ liệu seed vẫn còn nguyên (`menu_items = 15`, `restaurant_tables = 8`, `users = 7`, `flyway_schema_history = 10`).
+  - **Reset sạch volume (`docker compose down -v` → `up -d`)**: khởi động backend profile `dev` → Flyway tự áp dụng sạch từ đầu `V1`–`V9` và `V1000` (`success = 1`), `DevDataSeeder` tạo lại đủ 7 tài khoản, `ddl-auto=validate` pass, `/actuator/health` = `{"status":"UP"}`.
+  - **Kiểm tra live E2E**:
+    - `/swagger-ui.html`: HTTP `200`, `/v3/api-docs`: HTTP `200`.
+    - Login → Refresh (cookie `HttpOnly`) → Logout (`204`) thành công cho `admin`, `reception`, `customer`.
+    - Frontend Vite dev (`:5173`): `GET http://localhost:5173/menu` → `200`, `GET http://localhost:5173/api/menu-items?page=0&size=5` qua proxy → `totalElements = 15`, `content = 5`.
+  - **Bộ test tự động cuối cùng**:
+    - Backend `mvnw.cmd verify`: **27/27 tests passed** (0 failures, 0 errors, 0 skipped).
+    - Frontend `npm run lint`: **PASS** (0 errors, 0 warnings); `npm run test`: **5/5 tests passed**; `npm run build`: **PASS**.
