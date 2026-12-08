@@ -1,18 +1,18 @@
-# Phân công trách nhiệm 17 Module & Nhánh Git — Nhóm 7 thành viên
+# Phân công trách nhiệm 17 Module & Nhánh Git — Nhóm 03 (7 thành viên)
 
-Đồng bộ theo kế hoạch 4 tuần (`09/12/2026 – 05/01/2027`) tại `docs/mo-ta-du-an-chi-tiet.md`.
+Đồng bộ theo kế hoạch 4 tuần (`09/12/2026 – 05/01/2027`) tại `docs/mo-ta-du-an-chi-tiet.md` và file Excel theo dõi dự án [Quản lý nhà hàng_03.xlsx](https://docs.google.com/spreadsheets/d/1YNUZjK8sPcpNuxT2eI_R7e5fpDchHkFA/edit?gid=142595411#gid=142595411).
 
 ## 1. Danh sách thành viên & Nhánh Git
 
-| Mã TV | Tên thành viên | Nhánh Git chính | Nhánh tính năng mẫu |
-| --- | --- | --- | --- |
-| Thành viên 1 | **Thiện** | `dev/thien` | `feat/thien/reservations`, `feat/thien/audit-log` |
-| Thành viên 2 | **Hoàng** | `dev/hoang` | `feat/hoang/orders`, `feat/hoang/pickup-slots` |
-| Thành viên 3 | **Đạt** | `dev/dat` | `feat/dat/kitchen-kds`, `feat/dat/realtime-stomp` |
-| Thành viên 4 | **Tuấn** | `dev/tuan` | `feat/tuan/vietqr`, `feat/tuan/revenue-report` |
-| Thành viên 5 | **Mạnh** | `dev/manh` | `feat/manh/inventory`, `feat/manh/vouchers`, `feat/manh/pairings` |
-| Thành viên 6 | **Trang** | `dev/trang` | `feat/trang/delivery-gps`, `feat/trang/offline-queue` |
-| Thành viên 7 | **Bình** | `dev/binh` | `feat/binh/customer-ui`, `feat/binh/chatbot` |
+| Mã TV | Họ và tên | Vai trò nhóm | Nhánh Git chính | Nhánh tính năng mẫu |
+| --- | --- | --- | --- | --- |
+| Thành viên 1 | **Cao Chí Thiện** *(Thiện)* | Thành viên | `dev/thien` | `feat/thien/reservations`, `feat/thien/audit-log` |
+| Thành viên 2 | **Vũ Đức Huy Hoàng** *(Hoàng)* | Thành viên | `dev/hoang` | `feat/hoang/orders`, `feat/hoang/pickup-slots` |
+| Thành viên 3 | **Đỗ Tiến Đạt** *(Đạt)* | Thành viên | `dev/dat` | `feat/dat/kitchen-kds`, `feat/dat/realtime-stomp` |
+| Thành viên 4 | **Tô Anh Tuấn** *(Tuấn)* | Thành viên | `dev/tuan` | `feat/tuan/vietqr`, `feat/tuan/revenue-report` |
+| Thành viên 5 | **Đỗ Đức Mạnh** *(Mạnh)* | Thành viên | `dev/manh` | `feat/manh/inventory`, `feat/manh/vouchers`, `feat/manh/pairings` |
+| Thành viên 6 | **Trang** | Thành viên | `dev/trang` | `feat/trang/delivery-gps`, `feat/trang/offline-queue` |
+| Thành viên 7 | **Đặng Thanh Bình** *(Bình)* | **Trưởng nhóm** | `dev/binh` | `feat/binh/customer-ui`, `feat/binh/chatbot` |
 
 ## 2. Quyền sở hữu Module & Bảng dữ liệu
 

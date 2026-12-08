@@ -1,25 +1,27 @@
 # RESTAURANTHUB — MÔ TẢ DỰ ÁN, PHÂN CÔNG 7 THÀNH VIÊN & KẾ HOẠCH 4 TUẦN (09/12/2026 – 05/01/2027)
 
+> **Thông tin chung**: **Nhóm 03** · **Trưởng nhóm**: Đặng Thanh Bình · **GVHD**: Nguyễn Quảng An · **Repository**: [github.com/binhptit2810/Restaurant_Management](https://github.com/binhptit2810/Restaurant_Management) · **Bảng theo dõi tiến độ (Excel / Google Drive)**: [Quản lý nhà hàng_03.xlsx](https://docs.google.com/spreadsheets/d/1YNUZjK8sPcpNuxT2eI_R7e5fpDchHkFA/edit?gid=142595411#gid=142595411)
+>
 > **Tóm tắt nhanh**: **4 tuần** (làm việc Thứ Hai – Thứ Sáu, nghỉ Thứ Bảy & Chủ Nhật, nghỉ lễ 01/01/2027 → **19 ngày làm việc**) · **7 thành viên** · **7 vai trò hệ thống** · **3 hình thức phục vụ** · **17 module** · **33 bảng MySQL**.
 >
 > **Cập nhật phiên bản này**:
-> - Gán đầy đủ tên thật cho 7 thành viên (**Thiện, Hoàng, Đạt, Tuấn, Mạnh, Trang, Bình**) và tên nhánh Git tương ứng để quản lý trên GitHub.
-> - Đồng bộ kế hoạch rút gọn 4 tuần theo từng ngày từ **Thứ Tư 09/12/2026** đến bàn giao **Thứ Ba 05/01/2027** (chia đều khối lượng 15–16 ngày công bắt buộc/người).
+> - Gán đầy đủ họ tên cho 7 thành viên (**Cao Chí Thiện, Vũ Đức Huy Hoàng, Đỗ Tiến Đạt, Tô Anh Tuấn, Đỗ Đức Mạnh, Trang, Đặng Thanh Bình**) và tên nhánh Git tương ứng để quản lý trên GitHub.
+> - Đồng bộ kế hoạch rút gọn 4 tuần theo từng ngày từ **Thứ Tư 09/12/2026** đến bàn giao **Thứ Ba 05/01/2027** (chia đều khối lượng 15–16 ngày công bắt buộc/người) và đồng bộ 100% với file Excel quản lý dự án trên Google Drive.
 > - Đồng bộ với base project thực tế đã khởi tạo: **33 bảng MySQL** (31 bảng tài liệu + `refresh_tokens` và `restaurant_info`), **7 cổng đăng nhập riêng theo vai trò**, chỉ `CUSTOMER` tự đăng ký, `ADMIN` tạo tài khoản cho 6 vai trò nhân viên.
 
 ---
 
 ## 0. Danh sách 7 thành viên & Nhánh Git trên GitHub
 
-| STT | Mã TV | Tên thành viên | Mảng phụ trách chính | Module Backend sở hữu | Nhánh Git chính | Quy ước nhánh con |
+| STT | Mã TV | Họ và tên | Mảng phụ trách chính | Module Backend sở hữu | Nhánh Git chính | Quy ước nhánh con |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | Thành viên 1 | **Thiện** | Tài khoản, bảo mật, bàn, đặt bàn, nhật ký thao tác | `auth`, `user`, `table`, `audit` | `dev/thien` | `feat/thien/<tinh-nang>` |
-| 2 | Thành viên 2 | **Hoàng** | Thực đơn, đơn hàng, Idempotency-Key, lịch sử đơn, tích điểm | `menu`, `order`, `idempotency`, `loyalty`, `review` | `dev/hoang` | `feat/hoang/<tinh-nang>` |
-| 3 | Thành viên 3 | **Đạt** | Gọi món tại bàn, bếp (KDS), phục vụ, thông báo realtime, Docker/HTTPS | `kitchen`, `notification` (+ hạ tầng triển khai) | `dev/dat` | `feat/dat/<tinh-nang>` |
-| 4 | Thành viên 4 | **Tuấn** | Hóa đơn, thanh toán VietQR/tiền mặt/COD, hoàn tiền, ca làm, báo cáo tài chính | `payment`, `report` *(tài chính)* | `dev/tuan` | `feat/tuan/<tinh-nang>` |
-| 5 | Thành viên 5 | **Mạnh** | Kho nguyên liệu, định lượng, mã giảm giá, báo cáo vận hành, API gợi ý món | `inventory`, `promotion`, `report` *(vận hành)* | `dev/manh` | `feat/manh/<tinh-nang>` |
+| 1 | Thành viên 1 | **Cao Chí Thiện** *(Thiện)* | Tài khoản, bảo mật, bàn, đặt bàn, nhật ký thao tác | `auth`, `user`, `table`, `audit` | `dev/thien` | `feat/thien/<tinh-nang>` |
+| 2 | Thành viên 2 | **Vũ Đức Huy Hoàng** *(Hoàng)* | Thực đơn, đơn hàng, Idempotency-Key, lịch sử đơn, tích điểm | `menu`, `order`, `idempotency`, `loyalty`, `review` | `dev/hoang` | `feat/hoang/<tinh-nang>` |
+| 3 | Thành viên 3 | **Đỗ Tiến Đạt** *(Đạt)* | Gọi món tại bàn, bếp (KDS), phục vụ, thông báo realtime, Docker/HTTPS | `kitchen`, `notification` (+ hạ tầng triển khai) | `dev/dat` | `feat/dat/<tinh-nang>` |
+| 4 | Thành viên 4 | **Tô Anh Tuấn** *(Tuấn)* | Hóa đơn, thanh toán VietQR/tiền mặt/COD, hoàn tiền, ca làm, báo cáo tài chính | `payment`, `report` *(tài chính)* | `dev/tuan` | `feat/tuan/<tinh-nang>` |
+| 5 | Thành viên 5 | **Đỗ Đức Mạnh** *(Mạnh)* | Kho nguyên liệu, định lượng, mã giảm giá, báo cáo vận hành, API gợi ý món | `inventory`, `promotion`, `report` *(vận hành)* | `dev/manh` | `feat/manh/<tinh-nang>` |
 | 6 | Thành viên 6 | **Trang** | Giao hàng, GPS, gợi ý người giao gần nhất, ETA, chế độ ngoại tuyến | `delivery` | `dev/trang` | `feat/trang/<tinh-nang>` |
-| 7 | Thành viên 7 | **Bình** | Giao diện khách hàng (web/mobile), bản đồ, giỏ hàng, chatbox tìm món | `chatbot` (+ Frontend khách hàng) | `dev/binh` | `feat/binh/<tinh-nang>` |
+| 7 | Thành viên 7 | **Đặng Thanh Bình** *(Bình — Trưởng nhóm)* | Giao diện khách hàng (web/mobile), bản đồ, giỏ hàng, chatbox tìm món | `chatbot` (+ Frontend khách hàng) | `dev/binh` | `feat/binh/<tinh-nang>` |
 
 ---
 
@@ -442,14 +444,14 @@ Chạy thử kịch bản vào **31/12** và **04/01** trên bản HTTPS *(các 
 ### 13.1 Cấu trúc nhánh chuẩn
 - **`main`**: nhánh phát hành ổn định (chỉ gộp từ `develop` sau khi demo/kiểm thử đạt; bật Branch Protection trên GitHub).
 - **`develop`**: nhánh tích hợp chung của cả nhóm (mọi PR gộp vào `develop` bắt buộc pass `./mvnw verify` và `npm run lint && npm run test && npm run build`).
-- **7 nhánh làm việc chính của 7 thành viên** (tạo sẵn từ `develop` để thêm vào GitHub):
-  1. `dev/thien` — **Thiện** (Thành viên 1: `auth`, `user`, `table`, `audit`)
-  2. `dev/hoang` — **Hoàng** (Thành viên 2: `menu`, `order`, `idempotency`, `loyalty`, `review`)
-  3. `dev/dat` — **Đạt** (Thành viên 3: `kitchen`, `notification`, Docker/HTTPS)
-  4. `dev/tuan` — **Tuấn** (Thành viên 4: `payment`, `report` tài chính)
-  5. `dev/manh` — **Mạnh** (Thành viên 5: `inventory`, `promotion`, `report` vận hành, gợi ý món)
+- **7 nhánh làm việc chính của 7 thành viên** (đã tạo sẵn ở local từ `develop` để đẩy lên GitHub `https://github.com/binhptit2810/Restaurant_Management`):
+  1. `dev/thien` — **Cao Chí Thiện** (Thành viên 1: `auth`, `user`, `table`, `audit`)
+  2. `dev/hoang` — **Vũ Đức Huy Hoàng** (Thành viên 2: `menu`, `order`, `idempotency`, `loyalty`, `review`)
+  3. `dev/dat` — **Đỗ Tiến Đạt** (Thành viên 3: `kitchen`, `notification`, Docker/HTTPS)
+  4. `dev/tuan` — **Tô Anh Tuấn** (Thành viên 4: `payment`, `report` tài chính)
+  5. `dev/manh` — **Đỗ Đức Mạnh** (Thành viên 5: `inventory`, `promotion`, `report` vận hành, gợi ý món)
   6. `dev/trang` — **Trang** (Thành viên 6: `delivery`, GPS, ETA, ngoại tuyến)
-  7. `dev/binh` — **Bình** (Thành viên 7: `chatbot`, giao diện khách hàng)
+  7. `dev/binh` — **Đặng Thanh Bình** *(Trưởng nhóm)* (Thành viên 7: `chatbot`, giao diện khách hàng)
 - **Nhánh con cho từng tính năng (khuyên dùng khi làm nhiều đầu việc song song)**:
   - `feat/<ten>/<mo-ta-ngan>` (ví dụ: `feat/thien/reservations`, `feat/hoang/pickup-slots`, `feat/dat/kds-stomp`, `feat/tuan/vietqr`, `feat/manh/inventory-deduction`, `feat/trang/offline-gps`, `feat/binh/chatbot-ui`)
   - `fix/<ten>/<mo-ta-loi>` (ví dụ: `fix/hoang/pickup-slot-lock`)
@@ -461,32 +463,29 @@ Chạy thử kịch bản vào **31/12** và **04/01** trên bản HTTPS *(các 
 - `docs: ...` — cập nhật tài liệu
 - `chore: ...` — cấu hình, hạ tầng, công cụ
 
-### 13.3 Lệnh tạo và đẩy đủ 9 nhánh (`main`, `develop` + 7 nhánh thành viên) lên GitHub
+### 13.3 Lệnh đẩy đủ 9 nhánh (`main`, `develop` + 7 nhánh thành viên) lên GitHub
 
-Sau khi tạo repository trống trên GitHub (thay `<GITHUB_REPO_URL>` bằng URL repo của bạn):
+Remote `origin` đã được gắn tới `https://github.com/binhptit2810/Restaurant_Management.git` và 7 nhánh `dev/*` đã tạo sẵn ở local. Chỉ cần chạy:
 
 ```powershell
-# 1. Gắn remote GitHub và đẩy nhánh main + develop
-git remote add origin <GITHUB_REPO_URL>
+# Đẩy toàn bộ 9 nhánh (main, develop và 7 nhánh dev/*) lên GitHub
+git push --all origin
+```
+
+Hoặc đẩy từng nhánh cụ thể (nếu dùng trên máy mới chưa có nhánh `dev/*`):
+
+```powershell
 git push -u origin main
 git push -u origin develop
 
-# 2. Tạo 7 nhánh từ develop và đẩy toàn bộ lên GitHub
 $branches = @("dev/thien", "dev/hoang", "dev/dat", "dev/tuan", "dev/manh", "dev/trang", "dev/binh")
 foreach ($b in $branches) {
-    git branch $b develop
+    git branch -f $b develop
     git push -u origin $b
 }
 ```
 
 *(Trên macOS/Linux bash)*:
 ```bash
-git remote add origin <GITHUB_REPO_URL>
-git push -u origin main
-git push -u origin develop
-
-for b in dev/thien dev/hoang dev/dat dev/tuan dev/manh dev/trang dev/binh; do
-  git branch "$b" develop
-  git push -u origin "$b"
-done
+git push --all origin
 ```
