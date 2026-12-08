@@ -1,0 +1,13 @@
+spring:
+  flyway:
+    locations: classpath:db/migration
+
+app:
+  jwt:
+    secret: testOnlySecretKeyWithMoreThan32CharactersForHs256Signing
+    access-ttl: 15m
+    refresh-ttl: 7d
+  cors:
+    allowed-origins: http://localhost:5173
+  seed:
+    enabled: false

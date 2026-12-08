@@ -51,3 +51,19 @@ Thời điểm kiểm tra: 2026-12-08 (Windows, PowerShell 5.1)
   - `SELECT VERSION(), @@character_set_server, @@collation_server, @@time_zone;` → `8.4.13`, `utf8mb4`, `utf8mb4_unicode_ci`, `+00:00`.
   - Tạo bảng tạm `phase2_persistence_check` → `docker compose down` → `docker compose up -d --wait` → dữ liệu `(1, 'persisted-ok')` vẫn còn nguyên vẹn → xóa bảng tạm.
   - `git check-ignore -v .env` → `.gitignore:2:.env`.
+
+---
+
+## Phase 3: Backend Skeleton & ArchUnit
+
+- **Trạng thái**: Hoàn thành
+- **Công việc đã làm**:
+  - Tạo `backend/pom.xml` với Spring Boot `3.5.16`, Java `21`, Flyway (`flyway-core` + `flyway-mysql`), MySQL Connector/J, WebSocket STOMP, `springdoc-openapi-starter-webmvc-ui` `2.10.1`, JJWT `0.13.0`, Testcontainers `1.21.4` (`mysql`, `junit-jupiter`), ArchUnit `1.5.1` (không dùng Lombok, không dùng MapStruct).
+  - Cài đặt Maven Wrapper chính thức `3.3.4` (`mvnw`, `mvnw.cmd`, `.mvn/wrapper/maven-wrapper.properties`, Apache Maven `3.9.16`).
+  - Tạo cấu hình `application.yml`, `application-dev.yml`, `application-test.yml` (không đặt mặc định cho `JWT_SECRET`, `MYSQL_PASSWORD`, `DEV_SEED_PASSWORD`).
+  - Tạo package `common/` (`config`, `error`, `idempotency`, `persistence`, `ratelimit`, `security`, `time`, `util`, `web`, `websocket`).
+  - Tạo đủ 17 module trong `vn.restauranthub.modules.*`, mỗi module có `package-info.java` ghi rõ trách nhiệm, bảng sở hữu, thành viên phụ trách và 5 package con (`api`, `service`, `domain`, `repository`, `event`).
+  - Tạo `AbstractIntegrationTest` (`TestcontainersConfiguration` dùng `@ServiceConnection` với `mysql:8.4`), `ContextLoadsTest`, `ArchitectureTest`.
+- **Kiểm tra Phase 3**:
+  - `mvnw.cmd verify` (trên JDK `21.0.12.1`): **7/7 tests passed** (`ArchitectureTest`: 6, `ContextLoadsTest`: 1 trên MySQL `8.4.13`, `utf8mb4_unicode_ci`, `+00:00`).
+  - Kiểm chứng âm tính ArchUnit (Mục 14): tạo tạm `TempOrderViolation` (`modules.order.service`) import `TempMenuInternal` (`modules.menu.domain`) → `mvnw.cmd test -Dtest=ArchitectureTest` **FAIL (exit code 1)** đúng quy tắc ngăn truy cập chéo module → xóa 2 file tạm → chạy lại **6/6 PASS (exit code 0)**.

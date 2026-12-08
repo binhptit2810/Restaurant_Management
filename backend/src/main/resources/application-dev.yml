@@ -1,0 +1,14 @@
+spring:
+  config:
+    import: optional:file:../.env[.properties],optional:file:.env[.properties]
+  datasource:
+    url: jdbc:mysql://localhost:${MYSQL_PORT:3307}/${MYSQL_DATABASE:restauranthub}?useUnicode=true&characterEncoding=UTF-8&sslMode=DISABLED&allowPublicKeyRetrieval=true
+    username: ${MYSQL_USER}
+    password: ${MYSQL_PASSWORD}
+  flyway:
+    locations: classpath:db/migration,classpath:db/seed/dev
+
+app:
+  seed:
+    enabled: true
+    dev-password: ${DEV_SEED_PASSWORD}
