@@ -6,8 +6,7 @@ import vn.restauranthub.common.security.Role;
 public record LoginRequest(
         @NotBlank String username,
         @NotBlank String password,
-        Role expectedRole
-) {
+        Role expectedRole) {
     public LoginRequest(String username, String password) {
         this(username, password, null);
     }
