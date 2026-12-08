@@ -127,3 +127,19 @@ Thời điểm kiểm tra: 2026-12-08 (Windows, PowerShell 5.1)
     6. `common.ratelimit.RateLimiter` → `InMemoryRateLimiter`
 - **Kiểm tra Phase 7**:
   - `mvnw.cmd verify`: **27/27 tests passed** (0 failures, 0 errors, 0 skipped), gồm `WebSocketStompIntegrationTest` kết nối thành công `/ws` với Bearer JWT và nhận tin nhắn trên `/topic/kitchen`, `FeatureFlagsPropertiesTest`, và unit test cho đủ 6 điểm mở rộng.
+
+---
+
+## Phase 8: Frontend (Vite + React 19 + TypeScript + Tailwind CSS v4)
+
+- **Trạng thái**: Hoàn thành
+- **Công việc đã làm**:
+  - Khởi tạo ứng dụng React `19.1` + Vite `6.4` + TypeScript `5.8` + Tailwind CSS `4.1` (`@tailwindcss/vite`) + React Router `7.6` + TanStack Query `5.76` + Axios `1.9` + React Hook Form `7.56` + Zod `3.25` + Leaflet `1.9` & `react-leaflet` `5.0` + `@stomp/stompjs` `7.1` + ESLint `9` + Prettier `3.5` + Vitest `3.2` + React Testing Library `16.3`.
+  - Tổ chức đủ cấu trúc `src/` gồm `app/`, `api/`, `auth/`, `features/<module>/`, `shared/` (gồm `MapView` bọc Leaflet, `formatVND`, `formatDateVN` chuyển UTC sang `Asia/Ho_Chi_Minh`), `realtime/` (`RealtimeStompClient`).
+  - Cấu hình Vite dev proxy `/api` và `/ws` sang `http://localhost:8080`, giữ access token trong state bộ nhớ của `AuthProvider` (không lưu `localStorage`), interceptor Axios tự gọi `/api/auth/refresh` đúng 1 lần khi 401 rồi thử lại hoặc đăng xuất khi thất bại.
+  - Khai báo đầy đủ route công khai (`/`, `/menu`, `/login`, `/register`), khách hàng (`/account/orders`, `/orders/:id/track`) và 6 nhóm vai trò (`/admin/*`, `/reception/*`, `/kitchen/*`, `/waiter/*`, `/cashier/*`, `/driver/*`) với layout riêng.
+  - Triển khai vertical slice thực tế: trang `/` hiển thị `/api/restaurant-info` + bản đồ `MapView`, trang `/menu` lọc danh mục/tìm kiếm không dấu/sắp xếp/phân trang từ `/api/menu-items`, trang `/login` và `/register` gọi API thật, trang `/reception/tables` hiển thị bàn từ `/api/restaurant-tables`.
+- **Kiểm tra Phase 8**:
+  - `npm run lint`: PASS (0 errors, 0 warnings).
+  - `npm run test`: PASS (**5/5 tests**, 3 suites: `App.test.tsx`, `AuthProvider.test.tsx`, `format.test.ts`).
+  - `npm run build` (`tsc -b && vite build`): PASS (built in 5.00s).
