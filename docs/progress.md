@@ -67,3 +67,15 @@ Thời điểm kiểm tra: 2026-12-08 (Windows, PowerShell 5.1)
 - **Kiểm tra Phase 3**:
   - `mvnw.cmd verify` (trên JDK `21.0.12.1`): **7/7 tests passed** (`ArchitectureTest`: 6, `ContextLoadsTest`: 1 trên MySQL `8.4.13`, `utf8mb4_unicode_ci`, `+00:00`).
   - Kiểm chứng âm tính ArchUnit (Mục 14): tạo tạm `TempOrderViolation` (`modules.order.service`) import `TempMenuInternal` (`modules.menu.domain`) → `mvnw.cmd test -Dtest=ArchitectureTest` **FAIL (exit code 1)** đúng quy tắc ngăn truy cập chéo module → xóa 2 file tạm → chạy lại **6/6 PASS (exit code 0)**.
+
+---
+
+## Phase 4: Schema Database (Flyway V1–V9) & 33 JPA Entity
+
+- **Trạng thái**: Hoàn thành
+- **Công việc đã làm**:
+  - Viết 9 file Flyway migration từ `V1__users_and_auth.sql` đến `V9__advanced_features.sql` tạo đủ **33 bảng** (gồm 2 bảng bổ sung `refresh_tokens`, `restaurant_info` so với tài liệu v2), đầy đủ khóa ngoại (`ON DELETE RESTRICT`, riêng `refresh_tokens.user_id` dùng `ON DELETE CASCADE`), các index & ràng buộc `UNIQUE` tối thiểu theo mục 6.2, charset `utf8mb4_unicode_ci`, `DATETIME(3)` UTC, cột tiền `BIGINT`, trạng thái `VARCHAR(30)`, cột `version` cho 7 bảng optimistic locking, cột `active`/`deleted_at` cho 3 bảng soft-delete, và seed sẵn 7 vai trò trong `roles`.
+  - Tạo đủ **33 entity JPA** và các enum trạng thái đặt đúng `modules/<module>/domain/`, dùng scalar ID cho khóa ngoại liên module nhằm tuân thủ quy tắc ArchUnit.
+- **Kiểm tra Phase 4**:
+  - `mvnw.cmd verify`: **7/7 tests passed** (`ArchitectureTest`: 6, `ContextLoadsTest`: xác nhận 33 bảng, 7 vai trò, 33 JPA entity và `ddl-auto=validate` pass trên Testcontainers MySQL `8.4.13`).
+  - Khởi động Spring Boot profile `dev` nối trực tiếp Docker MySQL (`localhost:3307`): `/actuator/health` trả `{"status":"UP"}`, `flyway_schema_history` áp dụng thành công V1–V9 (`success = 1`), `domain_tables = 33`, `ddl-auto=validate` pass.

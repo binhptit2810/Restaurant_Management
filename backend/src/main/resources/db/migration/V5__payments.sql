@@ -1,0 +1,83 @@
+CREATE TABLE shifts (
+    id BIGINT NOT NULL AUTO_INCREMENT,
+    cashier_id BIGINT NOT NULL,
+    status VARCHAR(30) NOT NULL DEFAULT 'OPEN',
+    opened_at DATETIME(3) NOT NULL,
+    closed_at DATETIME(3) NULL,
+    opening_cash BIGINT NOT NULL DEFAULT 0,
+    expected_cash BIGINT NOT NULL DEFAULT 0,
+    actual_cash BIGINT NULL,
+    discrepancy BIGINT NULL,
+    note VARCHAR(500) NULL,
+    created_at DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+    updated_at DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3) ON UPDATE CURRENT_TIMESTAMP(3),
+    PRIMARY KEY (id),
+    CONSTRAINT fk_shifts_cashier FOREIGN KEY (cashier_id) REFERENCES users (id) ON DELETE RESTRICT,
+    INDEX idx_shifts_cashier_status (cashier_id, status)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE invoices (
+    id BIGINT NOT NULL AUTO_INCREMENT,
+    invoice_code VARCHAR(40) NOT NULL,
+    order_id BIGINT NULL,
+    dining_session_id BIGINT NULL,
+    shift_id BIGINT NULL,
+    status VARCHAR(30) NOT NULL DEFAULT 'UNPAID',
+    subtotal BIGINT NOT NULL DEFAULT 0,
+    discount BIGINT NOT NULL DEFAULT 0,
+    delivery_fee BIGINT NOT NULL DEFAULT 0,
+    total_amount BIGINT NOT NULL DEFAULT 0,
+    paid_amount BIGINT NOT NULL DEFAULT 0,
+    issued_by BIGINT NULL,
+    paid_at DATETIME(3) NULL,
+    version BIGINT NOT NULL DEFAULT 0,
+    created_at DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+    updated_at DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3) ON UPDATE CURRENT_TIMESTAMP(3),
+    PRIMARY KEY (id),
+    CONSTRAINT uq_invoices_code UNIQUE (invoice_code),
+    CONSTRAINT fk_invoices_order FOREIGN KEY (order_id) REFERENCES orders (id) ON DELETE RESTRICT,
+    CONSTRAINT fk_invoices_dining_session FOREIGN KEY (dining_session_id) REFERENCES dining_sessions (id) ON DELETE RESTRICT,
+    CONSTRAINT fk_invoices_shift FOREIGN KEY (shift_id) REFERENCES shifts (id) ON DELETE RESTRICT,
+    CONSTRAINT fk_invoices_issued_by FOREIGN KEY (issued_by) REFERENCES users (id) ON DELETE RESTRICT,
+    INDEX idx_invoices_status (status)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE payments (
+    id BIGINT NOT NULL AUTO_INCREMENT,
+    invoice_id BIGINT NOT NULL,
+    method VARCHAR(30) NOT NULL,
+    provider VARCHAR(50) NOT NULL,
+    provider_txn_ref VARCHAR(120) NOT NULL,
+    amount BIGINT NOT NULL,
+    received_amount BIGINT NOT NULL DEFAULT 0,
+    status VARCHAR(30) NOT NULL DEFAULT 'PENDING',
+    qr_payload TEXT NULL,
+    confirmed_by BIGINT NULL,
+    confirmed_at DATETIME(3) NULL,
+    note VARCHAR(500) NULL,
+    created_at DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+    updated_at DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3) ON UPDATE CURRENT_TIMESTAMP(3),
+    PRIMARY KEY (id),
+    CONSTRAINT uq_payments_provider_txn_ref UNIQUE (provider, provider_txn_ref),
+    CONSTRAINT fk_payments_invoice FOREIGN KEY (invoice_id) REFERENCES invoices (id) ON DELETE RESTRICT,
+    CONSTRAINT fk_payments_confirmed_by FOREIGN KEY (confirmed_by) REFERENCES users (id) ON DELETE RESTRICT,
+    INDEX idx_payments_invoice (invoice_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE refunds (
+    id BIGINT NOT NULL AUTO_INCREMENT,
+    invoice_id BIGINT NOT NULL,
+    payment_id BIGINT NULL,
+    amount BIGINT NOT NULL,
+    status VARCHAR(30) NOT NULL DEFAULT 'PENDING',
+    reason VARCHAR(500) NOT NULL,
+    processed_by BIGINT NULL,
+    processed_at DATETIME(3) NULL,
+    created_at DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+    updated_at DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3) ON UPDATE CURRENT_TIMESTAMP(3),
+    PRIMARY KEY (id),
+    CONSTRAINT fk_refunds_invoice FOREIGN KEY (invoice_id) REFERENCES invoices (id) ON DELETE RESTRICT,
+    CONSTRAINT fk_refunds_payment FOREIGN KEY (payment_id) REFERENCES payments (id) ON DELETE RESTRICT,
+    CONSTRAINT fk_refunds_processed_by FOREIGN KEY (processed_by) REFERENCES users (id) ON DELETE RESTRICT,
+    INDEX idx_refunds_invoice (invoice_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
