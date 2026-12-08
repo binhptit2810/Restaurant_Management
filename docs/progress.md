@@ -94,3 +94,18 @@ Thời điểm kiểm tra: 2026-12-08 (Windows, PowerShell 5.1)
   - Cấu hình `OpenApiConfig` (Bearer JWT scheme, Swagger UI tại `/swagger-ui.html`, `/v3/api-docs`).
 - **Kiểm tra Phase 5**:
   - `mvnw.cmd verify`: **14/14 tests passed** (`ArchitectureTest`: 6, `GlobalExceptionHandlerTest`: 2, `InMemoryRateLimiterTest`: 2, `ContextLoadsTest`: 1, `AuthSliceIntegrationTest`: 3).
+
+---
+
+## Phase 6: Slice B, Slice C & Dữ liệu Seed Dev
+
+- **Trạng thái**: Hoàn thành
+- **Công việc đã làm**:
+  - Tạo `db/seed/dev/V1000__dev_reference_data.sql`: 1 dòng `restaurant_info`, 8 bàn `T01`–`T08`, 3 nhóm món (`Gà`, `Cơm`, `Đồ uống`), 15 món ăn giá VND, 6 nguyên liệu, công thức cho 5 món và 3 khu vực giao hàng.
+  - Tạo `DevDataSeeder` (`ApplicationRunner`, `@Profile("dev")`, `@ConditionalOnProperty(app.seed.enabled=true)`) tạo idempotent 7 tài khoản theo 7 vai trò (`admin`, `reception`, `chef`, `waiter`, `cashier`, `driver`, `customer`) dùng mật khẩu `DEV_SEED_PASSWORD` băm BCrypt.
+  - Triển khai Slice B (`MenuController`, `MenuQueryService`, `MenuCategoryRepository`, `MenuItemRepository`): `GET /api/menu-categories`, `GET /api/menu-items` (lọc `categoryId`, `minPrice`, `maxPrice`, `available`, tìm kiếm tiếng Việt không phân biệt dấu `q`, phân trang `PageResponse`, sắp xếp có whitelist).
+  - Triển khai Slice C: `GET /api/restaurant-info` (công khai) và `GET /api/restaurant-tables` (`@PreAuthorize("hasAnyRole('ADMIN', 'RECEPTIONIST')")`).
+  - Xuất tài liệu API từ `/v3/api-docs` ra `docs/api/openapi.json`.
+- **Kiểm tra Phase 6**:
+  - `mvnw.cmd verify`: **17/17 tests passed** (bổ sung `MenuSliceIntegrationTest`: 1, `RestaurantAndTableSliceIntegrationTest`: 2 — xác nhận `q=ga` khớp `"Gà..."`, lọc giá/danh mục/phân trang, `CUSTOMER` gọi `/api/restaurant-tables` trả 403 `ACCESS_DENIED`).
+  - Chạy live profile `dev` nối Docker MySQL: `V1000` & `DevDataSeeder` chạy sạch, đăng nhập `admin` thành công, `/api/restaurant-tables` trả 8 bàn (`T01`–`T08`), `/api/menu-items?page=0&size=5` trả 5/15 món, `/api/restaurant-info` trả `RestaurantHub Kitchen & Grill`, xuất `docs/api/openapi.json` (6848 bytes).
