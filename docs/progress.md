@@ -79,3 +79,18 @@ Thời điểm kiểm tra: 2026-12-08 (Windows, PowerShell 5.1)
 - **Kiểm tra Phase 4**:
   - `mvnw.cmd verify`: **7/7 tests passed** (`ArchitectureTest`: 6, `ContextLoadsTest`: xác nhận 33 bảng, 7 vai trò, 33 JPA entity và `ddl-auto=validate` pass trên Testcontainers MySQL `8.4.13`).
   - Khởi động Spring Boot profile `dev` nối trực tiếp Docker MySQL (`localhost:3307`): `/actuator/health` trả `{"status":"UP"}`, `flyway_schema_history` áp dụng thành công V1–V9 (`success = 1`), `domain_tables = 33`, `ddl-auto=validate` pass.
+
+---
+
+## Phase 5: Bảo mật, Auth (Slice A), Rate Limit, ProblemDetail, OpenAPI & Actuator
+
+- **Trạng thái**: Hoàn thành
+- **Công việc đã làm**:
+  - Triển khai Spring Security stateless với `JwtTokenService` (JJWT `0.13.0` HS256, claim `sub`, `uid`, `roles`, `exp`, TTL 15 phút), `JwtAuthenticationFilter`, `@EnableMethodSecurity`, danh sách endpoint công khai theo mục 5.7, và custom `AuthenticationEntryPoint`/`AccessDeniedHandler` trả RFC 7807 `ProblemDetail`.
+  - Triển khai `GlobalExceptionHandler` trả RFC 7807 `ProblemDetail` kèm `errorCode` (`ErrorCode` enum) và `timestamp` UTC, không lộ stack trace.
+  - Triển khai `InMemoryRateLimiter` giới hạn 5 lần đăng nhập sai trong 5 phút theo cặp `(username, IP)` trả 429 `RATE_LIMITED`.
+  - Triển khai facade công khai `UserAccountFacade` ở `modules.user.api` (tách ranh giới module chuẩn ArchUnit) và `UserAccountService`.
+  - Triển khai Slice A (`AuthController`, `AuthService`, `RefreshTokenRepository`): `POST /api/auth/register`, `POST /api/auth/login`, `POST /api/auth/refresh` (xoay vòng refresh token 256-bit lưu SHA-256 trong `refresh_tokens`, cookie `HttpOnly; SameSite=Strict; Path=/api/auth`), `POST /api/auth/logout`, `GET /api/auth/me`.
+  - Cấu hình `OpenApiConfig` (Bearer JWT scheme, Swagger UI tại `/swagger-ui.html`, `/v3/api-docs`).
+- **Kiểm tra Phase 5**:
+  - `mvnw.cmd verify`: **14/14 tests passed** (`ArchitectureTest`: 6, `GlobalExceptionHandlerTest`: 2, `InMemoryRateLimiterTest`: 2, `ContextLoadsTest`: 1, `AuthSliceIntegrationTest`: 3).
