@@ -109,3 +109,21 @@ Thời điểm kiểm tra: 2026-12-08 (Windows, PowerShell 5.1)
 - **Kiểm tra Phase 6**:
   - `mvnw.cmd verify`: **17/17 tests passed** (bổ sung `MenuSliceIntegrationTest`: 1, `RestaurantAndTableSliceIntegrationTest`: 2 — xác nhận `q=ga` khớp `"Gà..."`, lọc giá/danh mục/phân trang, `CUSTOMER` gọi `/api/restaurant-tables` trả 403 `ACCESS_DENIED`).
   - Chạy live profile `dev` nối Docker MySQL: `V1000` & `DevDataSeeder` chạy sạch, đăng nhập `admin` thành công, `/api/restaurant-tables` trả 8 bàn (`T01`–`T08`), `/api/menu-items?page=0&size=5` trả 5/15 món, `/api/restaurant-info` trả `RestaurantHub Kitchen & Grill`, xuất `docs/api/openapi.json` (6848 bytes).
+
+---
+
+## Phase 7: Khung mở rộng (WebSocket STOMP, Feature Flags & 6 Interfaces)
+
+- **Trạng thái**: Hoàn thành
+- **Công việc đã làm**:
+  - Cấu hình STOMP WebSocket (`WebSocketConfig`, `StompJwtChannelInterceptor`, `WebSocketTopics`): endpoint `/ws`, broker `/topic` & `/queue`, prefix `/app`, xác thực JWT ở frame `CONNECT`, topic `/topic/kitchen`.
+  - Xác nhận bind toàn bộ 17 cờ tính năng (`FeatureFlagsProperties`) với mặc định an toàn (`jwt-rate-limit: true`, 16 cờ nâng cao `false`).
+  - Triển khai đủ 6 interface mở rộng cùng implementation mặc định và unit test riêng theo mục 5.5:
+    1. `payment.provider.QrPaymentProvider` → `MockVietQrPaymentProvider`
+    2. `delivery.eta.EtaCalculator` → `HaversineEtaCalculator`
+    3. `chatbot.intent.ProductSearchParser` → `KeywordProductSearchParser`
+    4. `notification.channel.NotificationChannel` → `WebSocketNotificationChannel`
+    5. `report.export.ReportExporter` → `CsvReportExporter`
+    6. `common.ratelimit.RateLimiter` → `InMemoryRateLimiter`
+- **Kiểm tra Phase 7**:
+  - `mvnw.cmd verify`: **27/27 tests passed** (0 failures, 0 errors, 0 skipped), gồm `WebSocketStompIntegrationTest` kết nối thành công `/ws` với Bearer JWT và nhận tin nhắn trên `/topic/kitchen`, `FeatureFlagsPropertiesTest`, và unit test cho đủ 6 điểm mở rộng.
