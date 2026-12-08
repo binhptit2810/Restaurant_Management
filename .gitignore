@@ -1,0 +1,32 @@
+# Environment variables (NEVER commit secrets)
+.env
+.env.local
+.env.*.local
+frontend/.env
+frontend/.env.local
+
+# Maven / Java build outputs
+target/
+backend/target/
+*.jar
+*.war
+*.ear
+*.class
+hs_err_pid*
+
+# Node / Frontend build outputs
+node_modules/
+frontend/node_modules/
+dist/
+frontend/dist/
+frontend/coverage/
+
+# IDEs and OS files
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*.log
