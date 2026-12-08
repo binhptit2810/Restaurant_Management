@@ -221,6 +221,7 @@ cd frontend && npm run dev
 ## 8. Tài liệu dự án & Hướng dẫn thêm tính năng
 
 - Kế hoạch triển khai: [docs/plan.md](docs/plan.md)
+- Mô tả dự án chi tiết, kế hoạch 4 tuần (09/12/2026 – 05/01/2027) & nhánh Git 7 thành viên: [docs/mo-ta-du-an-chi-tiet.md](docs/mo-ta-du-an-chi-tiet.md)
 - Nhật ký tiến độ từng phase: [docs/progress.md](docs/progress.md)
 - Kiến trúc hệ thống & Mermaid: [docs/architecture.md](docs/architecture.md)
 - Thiết kế 33 bảng cơ sở dữ liệu: [docs/database.md](docs/database.md)
